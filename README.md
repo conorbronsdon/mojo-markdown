@@ -5,7 +5,7 @@
 **CommonMark parsing and HTML rendering in pure Mojo. 98.6% spec conformance, no Python dependencies.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
-[![Mojo](https://img.shields.io/badge/Mojo-1.0.0b3%2B_nightly-orange?style=flat-square)](https://mojolang.org)
+[![Mojo](https://img.shields.io/badge/Mojo-1.0-orange?style=flat-square)](https://mojolang.org)
 [![Podcast](https://img.shields.io/badge/Podcast-Chain_of_Thought-purple?style=flat-square)](https://chainofthought.show/?utm_source=github&utm_medium=referral&utm_campaign=repo-readme&utm_content=mojo-markdown)
 [![X](https://img.shields.io/badge/X-@ConorBronsdon-black?style=flat-square&logo=x)](https://x.com/ConorBronsdon)
 
@@ -88,11 +88,11 @@ Or with uv:
 
 ```bash
 uv venv
-uv pip install mojo --index https://whl.modular.com/nightly/simple/ --prerelease allow
+uv pip install mojo
 .venv/bin/mojo run -I src test/test_markdown.mojo
 ```
 
-Requires a Mojo nightly (`>=1.0.0b3`).
+Requires Mojo 1.0 or newer.
 
 ## Usage
 
@@ -122,7 +122,7 @@ unparsed in `Block.text` until `render_inlines` converts it to HTML.
 ## Tests & conformance
 
 ```bash
-pixi run test          # 48 unit tests, must pass completely
+pixi run test          # 69 unit tests, must pass completely
 pixi run conformance    # spec scoreboard, 643/652 (98.6%)
 ```
 
@@ -131,8 +131,8 @@ pass counts and never fails the build. Highlights: Emphasis and strong
 emphasis 132/132, HTML blocks 44/44, List items 48/48. The 9 remaining
 failures are the four divergences documented above.
 
-Robustness is checked with a fuzz runner (`pixi run fuzz`) against the spec
-corpus and adversarial inputs: deep bracket nesting, long delimiter runs,
+Robustness is checked with a fuzz runner (`pixi run fuzz`, which feeds it
+`test/data/spec_cases.txt`) against the spec corpus and adversarial inputs: deep bracket nesting, long delimiter runs,
 deep blockquotes. Container nesting (blockquotes and list items) is capped
 at 256 levels. Beyond that, `>` and list markers are treated as ordinary
 paragraph text instead of recursing further, which bounds stack usage on

@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-08-11
+
+- **Builds on released Mojo 1.0.** The pixi channel moved from
+  `max-nightly` to `max` and the dependency pin from `>=1.0.0b3.dev…` to
+  `>=1.0,<2`; CI installs `mojo==1.0.0` from PyPI instead of the nightly
+  index with `--prerelease allow`. The weekly drift check still runs
+  against the latest nightly, so the repo still reports when the language
+  moves under it. No source changes were needed.
+- README test count corrected: 48 → 69. CommonMark conformance re-run
+  on 1.0 and unchanged at 643/652 (98.6%).
+- `pixi run fuzz` now passes `test/data/spec_cases.txt`. The task
+  invoked the fuzz runner with no argument, so it aborted on
+  `argv()[1]` — reproduced identically on the b3 nightly, so this is a
+  pre-existing bug, not a 1.0 regression.
 
 New `markdown.errors` module (exported from the package), adopting the
 error-reporting pattern shared across the mojo-* parser suite:
